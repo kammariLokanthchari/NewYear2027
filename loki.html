@@ -1,0 +1,1487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+:root {
+    --gold: #ffd76a;
+    --pink: #ff5b9d;
+    --purple: #9b7bff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Poppins, sans-serif;
+    color: white;
+    background: radial-gradient(
+        ellipse at top,
+        #30205d,
+        #130b30 45%,
+        #070512
+    );
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+#stars, #fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#stars {
+    z-index: 0;
+}
+
+#fireworks {
+    z-index: 5;
+}
+
+.app {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    width: 92%;
+    margin: 20px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tools {
+    display: flex;
+    gap: 10px;
+}
+
+.small-btn, .btn {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #ffd76a88;
+    color: white;
+    background: #ffffff15;
+}
+
+.btn {
+    background: linear-gradient(110deg, #ff4f91, #8b5cf6);
+    border: none;
+    font-weight: bold;
+    margin: 7px;
+    transition: .3s;
+}
+
+.btn:hover, .small-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #ffd76a77;
+}
+
+main {
+    width: 92%;
+    max-width: 1000px;
+    margin: auto;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 30px 0;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    text-align: center;
+    animation: screenIn .7s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 90px);
+    text-shadow: 0 0 25px #ff5b9d77;
+}
+
+h2 {
+    font-size: clamp(24px, 5vw, 40px);
+}
+
+.script {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(50px, 9vw, 100px);
+    color: var(--gold);
+}
+
+.lead {
+    max-width: 680px;
+    margin: 20px auto;
+    line-height: 1.8;
+    color: #ddd5f5;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+.timebox {
+    width: 100px;
+    padding: 18px 8px;
+    border: 1px solid var(--gold);
+    border-radius: 16px;
+    background: #ffffff12;
+    box-shadow: 0 0 20px #ffd76a33;
+}
+
+.timebox strong {
+    display: block;
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.timebox span {
+    font-size: 12px;
+}
+
+.panel {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid #ffffff33;
+    border-radius: 24px;
+    background: #ffffff12;
+    backdrop-filter: blur(12px);
+}
+
+.field {
+    width: min(420px, 100%);
+    padding: 14px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: #100b27;
+    color: white;
+    margin: 10px;
+    outline: none;
+}
+
+#gift3D {
+    width: min(390px, 85vw);
+    height: 340px;
+    margin: auto;
+}
+
+#gift3D canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.secret {
+    display: none;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: #31174d;
+    border: 1px solid var(--pink);
+    line-height: 1.9;
+}
+
+.secret.show {
+    display: block;
+    animation: screenIn .7s ease;
+}
+
+.heart {
+    font-size: 55px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.wish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 780px;
+    margin: 25px auto;
+}
+
+.wish {
+    padding: 22px;
+    border: 1px solid #ffffff33;
+    border-radius: 18px;
+    background: #ffffff12;
+}
+
+.wish b {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.final-card {
+    padding: 30px;
+    border-radius: 25px;
+    background: #48205d88;
+    border: 1px solid var(--gold);
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 25px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #ffffff44;
+    border-radius: 50%;
+}
+
+.dot.active {
+    width: 25px;
+    border-radius: 10px;
+    background: var(--gold);
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        align-items: flex-start;
+    }
+
+    .brand {
+        font-size: 12px;
+    }
+
+    .small-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .wish-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timebox {
+        width: 72px;
+    }
+
+    .timebox strong {
+        font-size: 25px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div class="app">
+
+<header>
+    <div class="brand">✦ NEW YEAR 2027</div>
+
+    <div class="tools">
+        <button class="small-btn" id="musicBtn">
+            ♫ Sound: Off
+        </button>
+
+        <button class="small-btn" id="skipBtn">
+            Skip →
+        </button>
+    </div>
+</header>
+
+<main>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="screen0">
+
+    <div class="eyebrow">A new chapter begins</div>
+
+    <div class="script">Goodbye, 2026</div>
+
+    <h1>Thank You for the Memories</h1>
+
+    <p class="lead">
+        Every lesson, every smile, every challenge
+        and every victory will become a beautiful memory.
+    </p>
+
+    <h2>Countdown to 2027 🎉</h2>
+
+    <div class="countdown">
+
+        <div class="timebox">
+            <strong id="days">00</strong>
+            <span>Days</span>
+        </div>
+
+        <div class="timebox">
+            <strong id="hours">00</strong>
+            <span>Hours</span>
+        </div>
+
+        <div class="timebox">
+            <strong id="minutes">00</strong>
+            <span>Minutes</span>
+        </div>
+
+        <div class="timebox">
+            <strong id="seconds">00</strong>
+            <span>Seconds</span>
+        </div>
+
+    </div>
+
+    <p class="gold" id="countMessage">
+        A beautiful new beginning is waiting...
+    </p>
+
+    <button class="btn" data-next>
+        Step into 2027 ✨
+    </button>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+<section class="screen" id="screen1">
+
+    <div class="eyebrow">The moment we've waited for</div>
+
+    <div class="script">Welcome 2027</div>
+
+    <h1>HAPPY NEW YEAR!</h1>
+
+    <p class="lead">
+        May this year bring fresh beginnings,
+        brave dreams, success and countless reasons to smile.
+    </p>
+
+    <button class="btn" data-next>
+        There's a surprise for you →
+    </button>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+<section class="screen" id="screen2">
+
+    <div class="eyebrow">A little surprise</div>
+
+    <h2>Something special is waiting...</h2>
+
+    <div id="gift3D"></div>
+
+    <p class="lead">
+        Move your mouse over the gift and open it!
+    </p>
+
+    <button class="btn" id="openGiftBtn">
+        Open Your Gift 🎁
+    </button>
+
+    <p id="giftStatus" class="gold"></p>
+
+</section>
+
+
+<!-- SCREEN 4 -->
+<section class="screen" id="screen3">
+
+    <div class="eyebrow">Let the magic begin</div>
+
+    <div class="script">A Year of Possibilities</div>
+
+    <h1>🎆 2027 🎆</h1>
+
+    <p class="lead">
+        May your days sparkle with hope and your
+        nights be filled with peace.
+    </p>
+
+    <button class="btn" id="moreFireworks">
+        More Fireworks ✨
+    </button>
+
+    <button class="btn" data-next>
+        Continue →
+    </button>
+
+</section>
+
+
+<!-- SCREEN 5 -->
+<section class="screen" id="screen4">
+
+    <div class="eyebrow">A wish made just for you</div>
+
+    <h2>Personalize Your Greeting 💖</h2>
+
+    <div class="panel">
+
+        <p class="lead">
+            Enter your name to create your own greeting.
+        </p>
+
+        <input
+            class="field"
+            id="visitorName"
+            maxlength="30"
+            placeholder="Enter your name"
+        >
+
+        <br>
+
+        <button class="btn" id="createGreeting">
+            Create My Greeting
+        </button>
+
+        <h2 class="gold" id="personalGreeting"></h2>
+
+    </div>
+
+    <button class="btn" data-next>
+        Next Surprise →
+    </button>
+
+</section>
+
+
+<!-- SCREEN 6 -->
+<section class="screen" id="screen5">
+
+    <div class="eyebrow">Just between us</div>
+
+    <h2>A Little Secret Message 🔐</h2>
+
+    <div class="heart">💌</div>
+
+    <p class="lead">
+        Some wishes are best opened with curiosity.
+    </p>
+
+    <button class="btn" id="revealSecret">
+        Open the Secret Letter
+    </button>
+
+    <div class="secret" id="secretLetter">
+
+        <h2 class="script">Dear You,</h2>
+
+        May you never lose the courage to begin again.
+
+        May you find joy in small moments,
+        strength in difficult times and people
+        who remind you how wonderful you are.
+
+        Keep learning, keep dreaming and keep shining.
+
+        ❤️
+
+    </div>
+
+    <button class="btn" data-next>
+        Continue →
+    </button>
+
+</section>
+
+
+<!-- SCREEN 7 -->
+<section class="screen" id="screen6">
+
+    <div class="eyebrow">Our wishes for you</div>
+
+    <h2>May 2027 Bring You...</h2>
+
+    <div class="wish-grid">
+
+        <div class="wish">
+            <b>🌱 Growth</b>
+            New skills and new beginnings
+        </div>
+
+        <div class="wish">
+            <b>💛 Happiness</b>
+            More laughter every day
+        </div>
+
+        <div class="wish">
+            <b>🏆 Success</b>
+            Dreams turning into reality
+        </div>
+
+        <div class="wish">
+            <b>🕊️ Peace</b>
+            A calm mind and kind heart
+        </div>
+
+        <div class="wish">
+            <b>🤝 Friendship</b>
+            People who stand by you
+        </div>
+
+        <div class="wish">
+            <b>✨ Adventure</b>
+            Beautiful memories to make
+        </div>
+
+    </div>
+
+    <button class="btn" data-next>
+        One Last Message →
+    </button>
+
+</section>
+
+
+<!-- SCREEN 8 -->
+<section class="screen" id="screen7">
+
+    <div class="final-card">
+
+        <div class="script">Cheers to 2027!</div>
+
+        <h1>Dream Big. Shine Bright.</h1>
+
+        <p class="lead">
+            Don't wait for the perfect moment.
+            Make this moment meaningful.
+
+            Take the first step, trust your journey
+            and give this year your best.
+        </p>
+
+        <div style="font-size:40px">
+            🥂 ✨ 🎇
+        </div>
+
+    </div>
+
+    <button class="btn" data-next>
+        Finish the Journey →
+    </button>
+
+</section>
+
+
+<!-- SCREEN 9 -->
+<section class="screen" id="screen8">
+
+    <div class="eyebrow">With love and best wishes</div>
+
+    <div class="script">Thank You!</div>
+
+    <h1>Have an Amazing 2027 💖</h1>
+
+    <p class="lead">
+        May your story this year be filled
+        with beautiful surprises.
+
+        Share this greeting with someone
+        who deserves a smile.
+    </p>
+
+    <button class="btn" id="shareBtn">
+        Share This Greeting ↗
+    </button>
+
+    <button class="btn" id="replayBtn">
+        Replay from Beginning ↻
+    </button>
+
+</section>
+
+<div class="dots" id="dots"></div>
+
+</main>
+
+<footer>
+    Made with ✨ and good wishes for 2027
+</footer>
+
+</div>
+
+
+<script>
+
+// ======================================
+// 1. SCREEN NAVIGATION
+// ======================================
+
+const screens = document.querySelectorAll(".screen");
+const dots = document.getElementById("dots");
+
+let current = 0;
+let giftOpened = false;
+
+screens.forEach((screen, index) => {
+
+    const dot = document.createElement("span");
+
+    dot.className = "dot";
+
+    if (index === 0) {
+        dot.classList.add("active");
+    }
+
+    dots.appendChild(dot);
+
+});
+
+function showScreen(index) {
+
+    current = (index + screens.length) % screens.length;
+
+    screens.forEach((screen, i) => {
+        screen.classList.toggle("active", i === current);
+    });
+
+    [...dots.children].forEach((dot, i) => {
+        dot.classList.toggle("active", i === current);
+    });
+
+    if (current === 3) {
+        launchFireworks(7);
+    }
+
+}
+
+document.querySelectorAll("[data-next]").forEach(button => {
+
+    button.addEventListener("click", () => {
+        showScreen(current + 1);
+    });
+
+});
+
+document.getElementById("skipBtn").addEventListener("click", () => {
+    showScreen(current + 1);
+});
+
+document.getElementById("replayBtn").addEventListener("click", () => {
+
+    giftOpened = false;
+
+    document.getElementById("openGiftBtn").disabled = false;
+
+    document.getElementById("giftStatus").textContent = "";
+
+    document.getElementById("secretLetter").classList.remove("show");
+
+    document.getElementById("personalGreeting").textContent = "";
+
+    showScreen(0);
+
+});
+
+
+// ======================================
+// 2. NEW YEAR COUNTDOWN
+// ======================================
+
+const targetDate =
+    new Date("2027-01-01T00:00:00+05:30").getTime();
+
+function updateCountdown() {
+
+    const difference = targetDate - Date.now();
+
+    if (difference <= 0) {
+
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+            document.getElementById(id).textContent = "00";
+        });
+
+        document.getElementById("countMessage").textContent =
+            "🎉 HAPPY NEW YEAR 2027! 🎉";
+
+        return;
+    }
+
+    const days = Math.floor(difference / 86400000);
+
+    const hours = Math.floor(difference / 3600000) % 24;
+
+    const minutes = Math.floor(difference / 60000) % 60;
+
+    const seconds = Math.floor(difference / 1000) % 60;
+
+    document.getElementById("days").textContent = days;
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+// ======================================
+// 3. ANIMATED STAR BACKGROUND
+// ======================================
+
+const starCanvas = document.getElementById("stars");
+
+const starContext = starCanvas.getContext("2d");
+
+let stars = [];
+
+function resizeStars() {
+
+    starCanvas.width = innerWidth * devicePixelRatio;
+
+    starCanvas.height = innerHeight * devicePixelRatio;
+
+    starContext.setTransform(
+        devicePixelRatio, 0, 0,
+        devicePixelRatio, 0, 0
+    );
+
+    stars = Array.from({ length: 100 }, () => ({
+
+        x: Math.random() * innerWidth,
+
+        y: Math.random() * innerHeight,
+
+        radius: Math.random() * 1.5 + 0.3,
+
+        alpha: Math.random(),
+
+        speed: Math.random() * 0.015 + 0.004
+
+    }));
+
+}
+
+function drawStars() {
+
+    starContext.clearRect(0, 0, innerWidth, innerHeight);
+
+    stars.forEach(star => {
+
+        star.alpha += star.speed;
+
+        if (star.alpha > 1 || star.alpha < 0) {
+            star.speed *= -1;
+        }
+
+        starContext.globalAlpha =
+            0.25 + Math.abs(Math.sin(star.alpha)) * 0.7;
+
+        starContext.fillStyle = "white";
+
+        starContext.beginPath();
+
+        starContext.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        starContext.fill();
+
+    });
+
+    requestAnimationFrame(drawStars);
+
+}
+
+resizeStars();
+
+drawStars();
+
+window.addEventListener("resize", resizeStars);
+
+
+// ======================================
+// 4. CANVAS FIREWORKS
+// ======================================
+
+const canvas = document.getElementById("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeFireworks() {
+
+    canvas.width = innerWidth * devicePixelRatio;
+
+    canvas.height = innerHeight * devicePixelRatio;
+
+    ctx.setTransform(
+        devicePixelRatio, 0, 0,
+        devicePixelRatio, 0, 0
+    );
+
+}
+
+resizeFireworks();
+
+window.addEventListener("resize", resizeFireworks);
+
+
+function burst(
+    x = Math.random() * innerWidth,
+    y = innerHeight * (0.18 + Math.random() * 0.48)
+) {
+
+    const hue = Math.floor(Math.random() * 360);
+
+    const count = 75;
+
+    for (let i = 0; i < count; i++) {
+
+        const angle = Math.PI * 2 * i / count;
+
+        const speed = 1.2 + Math.random() * 4.2;
+
+        particles.push({
+
+            x: x,
+
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+
+            vy: Math.sin(angle) * speed,
+
+            life: 1,
+
+            decay: 0.008 + Math.random() * 0.009,
+
+            hue: hue,
+
+            size: 1 + Math.random() * 2
+
+        });
+
+    }
+
+}
+
+
+function launchFireworks(number = 5) {
+
+    for (let i = 0; i < number; i++) {
+
+        setTimeout(() => burst(), i * 260);
+
+    }
+
+}
+
+
+function animateFireworks() {
+
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.vy += 0.025;
+
+        p.vx *= 0.99;
+
+        p.life -= p.decay;
+
+        ctx.globalAlpha = Math.max(0, p.life);
+
+        ctx.fillStyle =
+            `hsl(${p.hue}, 100%, 65%)`;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fill();
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+
+}
+
+animateFireworks();
+
+
+document.getElementById("moreFireworks").addEventListener("click", () => {
+    launchFireworks(10);
+});
+
+canvas.addEventListener("pointerdown", event => {
+
+    for (let i = 0; i < 3; i++) {
+
+        burst(
+            event.clientX + (Math.random() - 0.5) * 70,
+            event.clientY + (Math.random() - 0.5) * 70
+        );
+
+    }
+
+});
+
+
+// ======================================
+// 5. WEB AUDIO SOUND EFFECTS
+// ======================================
+
+let audioContext = null;
+
+let musicOn = false;
+
+let musicTimer = null;
+
+function tone(frequency = 660, duration = 0.18) {
+
+    try {
+
+        audioContext = audioContext ||
+            new (window.AudioContext || window.webkitAudioContext)();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(
+            0.045,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+
+        oscillator.stop(audioContext.currentTime + duration);
+
+    } catch (error) {
+        console.log("Audio unavailable");
+    }
+
+}
+
+
+function stopMusic() {
+
+    clearInterval(musicTimer);
+
+    musicTimer = null;
+
+    musicOn = false;
+
+    document.getElementById("musicBtn").textContent =
+        "♫ Sound: Off";
+
+}
+
+
+function startMusic() {
+
+    musicOn = true;
+
+    document.getElementById("musicBtn").textContent =
+        "♫ Sound: On";
+
+    const notes = [
+        523, 659, 784, 659,
+        587, 698, 880, 698
+    ];
+
+    let index = 0;
+
+    tone(notes[0], 0.25);
+
+    musicTimer = setInterval(() => {
+
+        tone(notes[index++ % notes.length], 0.24);
+
+    }, 420);
+
+}
+
+
+document.getElementById("musicBtn").addEventListener("click", () => {
+
+    if (musicOn) {
+        stopMusic();
+    } else {
+        startMusic();
+    }
+
+});
+
+
+// ======================================
+// 6. THREE.JS REAL 3D GIFT
+// ======================================
+
+let giftGroup = null;
+
+let lidPivot = null;
+
+let renderer = null;
+
+function initGift() {
+
+    const host = document.getElementById("gift3D");
+
+    if (!window.THREE) {
+
+        host.innerHTML = '<div style="font-size:100px;padding-top:70px">🎁</div>';
+
+        return;
+
+    }
+
+    try {
+
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            38, 1, 0.1, 100
+        );
+
+        camera.position.set(4, 3, 6);
+
+        camera.lookAt(0, 0.25, 0);
+
+        renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true
+        });
+
+        renderer.setPixelRatio(
+            Math.min(devicePixelRatio, 2)
+        );
+
+        host.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+
+        const light = new THREE.PointLight(0xffd76a, 2.2);
+
+        light.position.set(3, 5, 4);
+
+        scene.add(light);
+
+        giftGroup = new THREE.Group();
+
+        scene.add(giftGroup);
+
+        const red = new THREE.MeshStandardMaterial({
+            color: 0xd51d52,
+            roughness: 0.35,
+            metalness: 0.12
+        });
+
+        const gold = new THREE.MeshStandardMaterial({
+            color: 0xffd34e,
+            metalness: 0.55,
+            roughness: 0.25
+        });
+
+        // Gift base
+
+        const base = new THREE.Mesh(
+            new THREE.BoxGeometry(2.1, 1.55, 2.1),
+            red
+        );
+
+        base.position.y = -0.05;
+
+        giftGroup.add(base);
+
+        // Vertical ribbons
+
+        const ribbon1 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.34, 1.58, 2.13),
+            gold
+        );
+
+        ribbon1.position.y = -0.05;
+
+        giftGroup.add(ribbon1);
+
+        const ribbon2 = new THREE.Mesh(
+            new THREE.BoxGeometry(2.13, 1.58, 0.34),
+            gold
+        );
+
+        ribbon2.position.y = -0.05;
+
+        giftGroup.add(ribbon2);
+
+        // Lid pivot
+
+        lidPivot = new THREE.Group();
+
+        lidPivot.position.set(0, 0.78, -1.05);
+
+        giftGroup.add(lidPivot);
+
+        const lid = new THREE.Mesh(
+            new THREE.BoxGeometry(2.25, 0.34, 2.25),
+            gold
+        );
+
+        lid.position.set(0, 0.17, 1.05);
+
+        lidPivot.add(lid);
+
+        // Bow
+
+        const bow1 = new THREE.Mesh(
+            new THREE.TorusGeometry(
+                0.34, 0.09, 10, 24, Math.PI * 1.8
+            ),
+            gold
+        );
+
+        bow1.position.set(-0.22, 0.48, 1.05);
+
+        bow1.rotation.y = Math.PI / 2;
+
+        lidPivot.add(bow1);
+
+        const bow2 = bow1.clone();
+
+        bow2.position.x = 0.22;
+
+        bow2.rotation.y = -Math.PI / 2;
+
+        lidPivot.add(bow2);
+
+
+        function render() {
+
+            requestAnimationFrame(render);
+
+            if (!giftOpened) {
+                giftGroup.rotation.y += 0.006;
+            }
+
+            renderer.render(scene, camera);
+
+        }
+
+        render();
+
+
+        function resizeGift() {
+
+            const width = host.clientWidth;
+
+            const height = host.clientHeight;
+
+            renderer.setSize(width, height);
+
+            camera.aspect = width / height;
+
+            camera.updateProjectionMatrix();
+
+        }
+
+        resizeGift();
+
+        new ResizeObserver(resizeGift).observe(host);
+
+
+        host.addEventListener("pointermove", event => {
+
+            if (giftOpened) return;
+
+            const rect = host.getBoundingClientRect();
+
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+            gsap.to(giftGroup.rotation, {
+                y: x * 0.8,
+                x: -y * 0.35,
+                duration: 0.35
+            });
+
+        });
+
+    } catch (error) {
+
+        host.innerHTML =
+            '<div style="font-size:100px;padding-top:70px">🎁</div>';
+
+    }
+
+}
+
+initGift();
+
+
+// Open 3D gift
+
+document.getElementById("openGiftBtn").addEventListener("click", () => {
+
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    document.getElementById("openGiftBtn").disabled = true;
+
+    document.getElementById("giftStatus").textContent =
+        "A little magic is on its way...";
+
+    tone(784, 0.3);
+
+    if (window.gsap && lidPivot) {
+
+        gsap.to(lidPivot.rotation, {
+            x: -1.65,
+            z: -0.25,
+            duration: 1.15,
+            ease: "back.out(1.5)"
+        });
+
+        gsap.to(giftGroup.position, {
+            y: 0.25,
+            duration: 0.8
+        });
+
+        gsap.to(giftGroup.rotation, {
+            y: giftGroup.rotation.y + Math.PI * 2,
+            duration: 1.4
+        });
+
+    }
+
+    launchFireworks(12);
+
+    setTimeout(() => {
+
+        document.getElementById("giftStatus").textContent =
+            "Surprise unlocked!";
+
+        showScreen(3);
+
+    }, 1700);
+
+});
+
+
+// ======================================
+// 7. PERSONALIZED GREETING
+// ======================================
+
+document.getElementById("createGreeting").addEventListener("click", () => {
+
+    const name = document.getElementById("visitorName")
+        .value.trim().replace(/[<>]/g, "");
+
+    const output = document.getElementById("personalGreeting");
+
+    if (!name) {
+
+        output.textContent = "Please enter your name first 💛";
+
+        return;
+
+    }
+
+    output.textContent =
+        `Happy New Year 2027, ${name}! 💖`;
+
+    gsap.fromTo(
+        output,
+        {
+            scale: 0.5,
+            opacity: 0,
+            rotation: -5
+        },
+        {
+            scale: 1,
+            opacity: 1,
+            rotation: 0,
+            duration: 0.65,
+            ease: "back.out(1.8)"
+        }
+    );
+
+    launchFireworks(4);
+
+    tone(880, 0.3);
+
+});
+
+
+// ======================================
+// 8. SECRET MESSAGE
+// ======================================
+
+document.getElementById("revealSecret").addEventListener("click", () => {
+
+    document.getElementById("secretLetter")
+        .classList.add("show");
+
+    tone(660, 0.25);
+
+});
+
+
+// ======================================
+// 9. SHARE GREETING
+// ======================================
+
+document.getElementById("shareBtn").addEventListener("click", async () => {
+
+    const data = {
+        title: "Happy New Year 2027!",
+        text: "Wishing you a wonderful 2027! ✨",
+        url: location.href
+    };
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share(data);
+
+        } else if (navigator.clipboard) {
+
+            await navigator.clipboard.writeText(
+                data.text + " " + data.url
+            );
+
+            alert("Greeting text and link copied!");
+
+        } else {
+
+            alert(data.text);
+
+        }
+
+    } catch (error) {
+
+        // Sharing was cancelled or unavailable.
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
